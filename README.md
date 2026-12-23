@@ -26,7 +26,9 @@ You project should deploy all the sprites and images first and then a basic prog
 
 ### Grabs the start template
 
-The script goes out and finds the template for a starter basic cross-development projects in github. It then clones it to the name your provided when you called the script.
+The script clones the starter template into a new directory with the project name you provided. If that destination already exists, setup stops without modifying it. Choose a new project name to create another project.
+
+The template's Git metadata is removed from the new project. License and attribution files are kept.
 
 ### Setups the deploy scripts
 
@@ -44,6 +46,16 @@ Then the script customizes the build.sh script in the project to use your projec
 * pal_<projectname>.pal will be used to store the bitmaps palette file
 
 These will be be configured automatically and loaded into the correct memory addresses in the <projectname>.bas file.
+
+### Starts a fresh Git repository
+
+After configuration, the script initializes a new Git repository for your project, with no template commits or remote. You can make your first commit when you're ready:
+
+```bash
+cd <your-project-name>
+git add .
+git commit -m "Initial project setup"
+```
 
 ### All that left is to run the build
 
