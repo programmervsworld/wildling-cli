@@ -87,8 +87,9 @@ sed -i "s#^port=.*#port=${deviceport}#" foenixmgr.ini
 echo "Configuring build script for project name"
 
 sed -i "s#projectname=.*#projectname=${projectname}#" build.sh
+sed -i "s#PROJECT :=.*#PROJECT := ${projectname}#" Makefile
 
 wildbits_banner
 
-echo "You are all setup! Enter your $projectname dir and run build.sh to test!"
+echo "You are all setup! Enter your $projectname dir and use the make options in README.md to test!"
 
