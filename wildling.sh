@@ -88,6 +88,8 @@ echo "Configuring build script for project name"
 
 sed -i "s#projectname=.*#projectname=${projectname}#" build.sh
 sed -i "s#PROJECT :=.*#PROJECT := ${projectname}#" Makefile
+sed -i "s|^\([[:space:]]*#define[[:space:]]\+PROJECT_NAME[[:space:]]\+\).*|\1${projectname}|I" src/game.bas
+sed -i "s|^\([[:space:]]*#define[[:space:]]\+SPRITE_FILE[[:space:]]\+\).*|\1spr_${projectname}|I" src/game.bas
 
 wildbits_banner
 
